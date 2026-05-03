@@ -30,14 +30,15 @@ export const siteConfig = {
 
 export const marketingNav = [
   { title: "Features", href: "/#features" },
-  { title: "Pricing", href: "/pricing" },
+  { title: "Code", href: "/#code" },
+  { title: "Pricing", href: "/#pricing" },
   { title: "Blog", href: "/blog" },
 ] as const;
 
 export const footerNav = {
   Product: [
     { title: "Features", href: "/#features" },
-    { title: "Pricing", href: "/pricing" },
+    { title: "Pricing", href: "/#pricing" },
     { title: "Changelog", href: "/blog" },
   ],
   Company: [
@@ -50,74 +51,97 @@ export const footerNav = {
   ],
 } as const;
 
+/**
+ * Billing model the pricing page renders.
+ *  - "one_time"     → developer-tool / lifetime license (ShipKit's own model)
+ *  - "subscription" → recurring SaaS pricing (toggle this when building a SaaS)
+ */
+export type BillingModel = "one_time" | "subscription";
+export const billingModel: BillingModel = "one_time";
+
 export type PricingTier = {
-  id: "hobby" | "pro" | "team";
+  id: string;
   name: string;
   description: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
+  /** Price in USD. For subscription, this is the monthly rate. */
+  price: number;
+  /** Optional yearly price for subscription tiers. */
+  yearlyPrice?: number;
   features: string[];
   cta: string;
   highlighted?: boolean;
   /** Stripe price IDs from your dashboard. Read from env so the same code works in dev/prod. */
   stripePriceIds: {
-    monthly: string | undefined;
-    yearly: string | undefined;
+    /** Used for one_time mode and subscription monthly. */
+    primary?: string;
+    /** Used for subscription yearly only. */
+    yearly?: string;
   };
 };
 
 export const pricingTiers: PricingTier[] = [
   {
-    id: "hobby",
-    name: "Hobby",
-    description: "For tinkerers and side projects.",
-    monthlyPrice: 0,
-    yearlyPrice: 0,
+    id: "solo",
+    name: "Solo",
+    description: "For one indie hacker, one project at a time.",
+    price: 199,
     features: [
       "1 project",
+      "Lifetime updates within v1",
+      "MIT license",
       "Community support",
-      "Up to 1,000 monthly active users",
+      "All future v1 features",
     ],
-    cta: "Start free",
-    stripePriceIds: { monthly: undefined, yearly: undefined },
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    description: "For solo founders shipping their first MVP.",
-    monthlyPrice: 19,
-    yearlyPrice: 190,
-    features: [
-      "Unlimited projects",
-      "Email support",
-      "Up to 10,000 MAUs",
-      "Custom domain",
-      "Stripe + Clerk integrations",
-    ],
-    cta: "Subscribe",
-    highlighted: true,
+    cta: "Get Solo",
     stripePriceIds: {
-      monthly: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_MONTHLY,
-      yearly: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_YEARLY,
+      primary: process.env.NEXT_PUBLIC_STRIPE_PRICE_SOLO,
     },
   },
   {
-    id: "team",
-    name: "Team",
-    description: "For teams launching production apps together.",
-    monthlyPrice: 49,
-    yearlyPrice: 490,
+    id: "studio",
+    name: "Studio",
+    description: "For founders shipping multiple products.",
+    price: 399,
     features: [
-      "Everything in Pro",
-      "Priority support",
-      "Unlimited MAUs",
-      "Team seats",
-      "SOC 2 friendly setup",
+      "Unlimited projects",
+      "Commercial use",
+      "Lifetime updates within v1",
+      "Priority email support",
+      "Private GitHub access",
+      "All future v1 features",
     ],
-    cta: "Subscribe",
+    cta: "Get Studio",
+    highlighted: true,
     stripePriceIds: {
-      monthly: process.env.NEXT_PUBLIC_STRIPE_PRICE_TEAM_MONTHLY,
-      yearly: process.env.NEXT_PUBLIC_STRIPE_PRICE_TEAM_YEARLY,
+      primary: process.env.NEXT_PUBLIC_STRIPE_PRICE_STUDIO,
+    },
+  },
+  {
+    id: "agency",
+    name: "Agency",
+    description: "For agencies shipping for clients.",
+    price: 899,
+    features: [
+      "Everything in Studio",
+      "White-label rights",
+      "Use for client work",
+      "Private Discord channel",
+      "Architecture office hours",
+      "Free major-version upgrades",
+    ],
+    cta: "Get Agency",
+    stripePriceIds: {
+      primary: process.env.NEXT_PUBLIC_STRIPE_PRICE_AGENCY,
     },
   },
 ];
+
+/** Trust bar — swap for real customer logos when you have them. */
+export const trustLogos = [
+  "Lattice",
+  "Linear",
+  "Ribbon",
+  "Cal.com",
+  "Resend",
+  "Vercel",
+] as const;

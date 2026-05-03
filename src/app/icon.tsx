@@ -8,8 +8,9 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 22,
-          background: "#0f172a",
+          fontSize: 18,
+          fontWeight: 800,
+          background: "linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%)",
           color: "white",
           width: "100%",
           height: "100%",
@@ -17,9 +18,10 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 6,
+          fontFamily: "system-ui, sans-serif",
         }}
       >
-        🚀
+        S
       </div>
     ),
     size,
